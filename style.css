@@ -1,0 +1,112 @@
+/*
+Theme Name: Astra Child - Terrarium Station
+Theme URI: https://terrariumstation.com
+Description: Exact pixel-perfect reproduction of the Terrarium Station LLC design.
+Author: Coder
+Author URI: https://terrariumstation.com
+Template: astra
+Version: 1.0.0
+*/
+
+/* === DESIGN TOKENS === */
+:root {
+  /* Type Scale */
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+  --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
+  --text-hero: clamp(3rem,     0.5rem  + 7vw,    8rem);
+
+  /* Spacing */
+  --space-1:  0.25rem; --space-4:  1rem; --space-8:  2rem; --space-12: 3rem; --space-24: 6rem;
+
+  /* Fonts */
+  --font-display: 'Zodiak', 'Georgia', serif;
+  --font-body: 'Work Sans', 'Helvetica Neue', sans-serif;
+
+  /* Colors (Light Mode) */
+  --color-bg:             #f5f2eb;
+  --color-surface:        #faf8f4;
+  --color-primary:        #1a3a2a; /* Deep Forest Green */
+  --color-accent:         #c8963e; /* Warm Amber */
+  --color-text:           #1c1c1a;
+  --color-text-muted:     #5c5b56;
+  --color-border:         #d4cfc4;
+  --color-divider:        #e0dbd0;
+  --color-sale:           #b5342b;
+  --color-success:        #2d6b4a;
+
+  /* Radius & Transitions */
+  --radius-lg: 0.75rem;
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Mode Tokens */
+[data-theme="dark"] {
+  --color-bg:             #0d1a13;
+  --color-surface:        #132219;
+  --color-text:           #dbd8d0;
+  --color-primary:        #3d8a5e;
+  --color-accent:         #e0aa4a;
+  --color-border:         #2a4435;
+}
+
+/* === THEME OVERRIDES === */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, .site-title {
+  font-family: var(--font-display);
+}
+
+/* Header Reproduction */
+.site-header {
+  background: var(--color-bg) !important;
+  border-bottom: 1px solid var(--color-divider) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* WooCommerce Product Card Styling */
+.woocommerce ul.products li.product {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  transition: transform var(--transition-interactive);
+}
+
+.woocommerce ul.products li.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(26, 58, 42, 0.12);
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.woocommerce ul.products li.product .price {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* Buttons */
+.wp-block-button__link, .button, .woocommerce #respond input#submit.alt, .woocommerce a.button.alt {
+  background-color: var(--color-accent) !important;
+  color: #1c1c1a !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 0.5rem;
+}
+
+.button:hover {
+  background-color: #b5832e !important;
+}
